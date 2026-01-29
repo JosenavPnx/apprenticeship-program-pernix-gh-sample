@@ -1,112 +1,84 @@
+# Story 1: Game Start
 
-  
-  # Historia 1: Inicio del Juego
- 
+Scenario: Start a new game
+  Given the player starts a new game
+  When the game loads
+  Then the board must be displayed as an empty 3x3 grid
+  And the option to choose between "X" and "O" must be shown
 
-  Scenario: Iniciar una nueva partida
-    Given que el jugador inicia una nueva partida
-    When el juego se carga
-    Then el tablero debe mostrarse como una cuadrícula vacía de 3x3
-    And debe mostrarse la opción para elegir entre "X" y "O"
-
-  Scenario: Mostrar turno inicial
-    Given que el jugador selecciona jugar como "X"
-    When la partida inicia
-    Then el turno actual debe mostrarse como "X"
-
-  
-  # Historia 2: Realizar un Movimiento
- 
-
-  Scenario: Colocar una marca en una casilla vacía
-    Given que el tablero está vacío
-    And es el turno del jugador "X"
-    When el jugador hace clic en una casilla vacía
-    Then la casilla debe mostrar la marca "X"
-
-  Scenario: Cambiar turno después de un movimiento válido
-    Given que el jugador "X" ha realizado un movimiento válido
-    When el movimiento finaliza
-    Then el turno debe cambiar al jugador "O"
-
-  Scenario: No permitir marcar una casilla ocupada
-    Given que una casilla ya contiene una "X"
-    When el jugador intenta marcar esa misma casilla
-    Then el movimiento no debe ser permitido
-    And el turno no debe cambiar
-
-  
-  # Historia 3: Determinación de Ganador
-  
-
-  Scenario: Ganar completando una fila
-    Given que el jugador "X" tiene dos marcas en la misma fila
-    When el jugador "X" coloca la tercera marca en esa fila
-    Then el sistema debe declarar al jugador "X" como ganador
-
-  Scenario: Ganar completando una columna
-    Given que el jugador "O" tiene dos marcas en la misma columna
-    When el jugador "O" coloca la tercera marca en esa columna
-    Then el sistema debe declarar al jugador "O" como ganador
-
-  Scenario: Ganar completando una diagonal
-    Given que el jugador "X" tiene dos marcas en una diagonal
-    When el jugador "X" coloca la tercera marca en la diagonal
-    Then el sistema debe declarar al jugador "X" como ganador
-
-  Scenario: Declarar empate
-    Given que todas las casillas del tablero están llenas
-    And no existe un ganador
-    When se realiza el último movimiento
-    Then el sistema debe declarar el juego como empate
-
-  
-  # Historia 4: Reiniciar el Juego
-  
-
-  Scenario: Reiniciar el tablero
-    Given que una partida está en curso o finalizada
-    When el jugador presiona el botón de reinicio
-    Then el tablero debe quedar vacío
-
-  Scenario: Elegir símbolos tras reiniciar
-    Given que el juego fue reiniciado
-    When el jugador inicia una nueva partida
-    Then debe poder seleccionar nuevamente entre "X" y "O"
-
-  
-  # Historia 5: Interfaz de Usuario Intuitiva
-  
-
-  Scenario: Mostrar tablero visible y delimitado
-    Given que el juego está activo
-    Then el tablero debe ser claramente visible
-    And las casillas deben estar bien delimitadas
-
-  Scenario: Mostrar estado del juego
-    Given que la partida está en progreso
-    Then debe mostrarse claramente el turno actual
-    And el estado del juego
-
- 
-  # Historia 6: Multijugador Local
+Scenario: Show initial turn
+  Given the player selects to play as "X"
+  When the game starts
+  Then the current turn must be shown as "X"
 
 
-  Scenario: Alternar turnos entre jugadores locales
-    Given que el jugador "X" realizó un movimiento
-    When el movimiento finaliza
-    Then el turno debe pasar al jugador "O"
+# Story 2: Make a Move
 
-  
-  # Historia 7: Juego contra la Computadora (IA)
+Scenario: Place a mark in an empty cell
+  Given player "X" has made a valid move and the board is empty
+  And it is player "X"'s turn
+  When the player clicks on an empty cell
+  Then the cell must display the mark "X" and the turn must change to player "O"
+
+Scenario: Do not allow marking an occupied cell
+  Given a cell already contains an "X"
+  When the player tries to mark that same cell it must display "Cell occupied"
+  Then the move must not be allowed
+  And the turn must not change
 
 
-  Scenario: La IA realiza un movimiento válido
-    Given que el jugador humano ha realizado su movimiento
-    When es el turno de la computadora
-    Then la IA debe marcar una casilla vacía
+# Story 3: Winner Determination
 
-  Scenario: Seleccionar dificultad de la IA
-    Given que el jugador selecciona jugar contra la computadora
-    When elige una dificultad
-    Then el juego debe ajustar el comportamiento de la IA según la dificultad seleccionada
+Scenario: Win by completing a row
+  Given player "X" has two marks in the same row
+  When player "X" places the third mark in that row
+  Then the system must declare player "X" as the winner with the message "Player 'X' has won"
+
+Scenario: Declare a draw
+  Given all board cells are filled
+  And there is no winner
+  When the last move is made
+  Then the system must declare the game as a draw
+
+
+# Story 4: Restart the Game
+
+Scenario: Reset the board
+  Given a game is in progress or finished
+  When the player presses the reset button
+  Then the board must be cleared and display "The board has been reset"
+
+Scenario: Choose symbols after restart
+  Given the game was restarted
+  When the player starts a new game
+  Then they must be able to select again between "X" and "O"
+
+
+# Story 5: Intuitive User Interface
+
+Scenario: Display visible and delimited board
+  Given the game is active
+  Then the board must be clearly visible
+  And the cells must be well defined
+
+
+# Story 6: Local Multiplayer
+
+Given the player has selected the local multiplayer mode
+When both players click on boxes to place their marks
+Then the grid must correctly display the marks for "X" and "O"
+And the turn must alternate between players after each move
+And the scoreboard must show the game state for both players
+
+
+# Story 7: Play Against the Computer (AI)
+
+Scenario: The AI makes a valid move
+  Given the human player has made their move
+  When it is the computer's turn
+  Then the AI must mark an empty cell
+
+Scenario: Select AI difficulty
+  Given the player selects to play against the computer
+  When they choose a difficulty
+  Then the game must adjust the AI behavior according to the selected difficulty
